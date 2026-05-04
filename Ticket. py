@@ -1,0 +1,94 @@
+import random
+
+TOTAL_SEATS = 50
+available_seats = list(range(1, TOTAL_SEATS + 1))
+bookings = {}
+
+
+def generate_booking_id():
+    return "BID" + str(random.randint(1000, 9999))
+
+
+def check_availability():
+    print("\nAvailable Seats:", len(available_seats))
+    print("Seats:", available_seats)
+
+
+def book_ticket():
+    if not available_seats:
+        print("\nNo seats available!")
+        return
+
+    name = input("Enter Name: ")
+    age = int(input("Enter Age: "))
+
+    seat = available_seats.pop(0)
+    booking_id = generate_booking_id()
+
+    bookings[booking_id] = {
+        "name": name,
+        "age": age,
+        "seat": seat
+    }
+
+    print("\nTicket Booked Successfully!")
+    print("Booking ID:", booking_id)
+    print("Seat Number:", seat)
+
+
+def view_ticket():
+    booking_id = input("Enter Booking ID: ")
+
+    if booking_id in bookings:
+        data = bookings[booking_id]
+        print("\nTicket Details")
+        print("Name:", data["name"])
+        print("Age:", data["age"])
+        print("Seat:", data["seat"])
+    else:
+        print("\nBooking not found!")
+
+
+def cancel_ticket():
+    booking_id = input("Enter Booking ID: ")
+
+    if booking_id in bookings:
+        seat = bookings[booking_id]["seat"]
+        available_seats.append(seat)
+        available_seats.sort()
+
+        del bookings[booking_id]
+
+        print("\nTicket Cancelled Successfully!")
+    else:
+        print("\nBooking not found!")
+
+
+def main():
+    while True:
+        print("\n===== Railway Reservation System =====")
+        print("1. Check Availability")
+        print("2. Book Ticket")
+        print("3. View Ticket")
+        print("4. Cancel Ticket")
+        print("5. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            check_availability()
+        elif choice == "2":
+            book_ticket()
+        elif choice == "3":
+            view_ticket()
+        elif choice == "4":
+            cancel_ticket()
+        elif choice == "5":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice! Try again.")
+
+
+if __name__ == "__main__":
+    main()
